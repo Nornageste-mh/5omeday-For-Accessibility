@@ -1,0 +1,118 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    5omeday-a11y（《五天一夜》读屏适配模组）· Mono 路线（BepInEx 5 / netstandard2.1）
+    - Platform/ 为平台层与契约层（namespace A11yFramework），取自同一作者的 Framework 项目，按原样复用；
+      逐作层（GameWatcher / MenuNav / GameInput / TextProc）与 Plugin.cs 位于本目录。
+    - 构建前必须用 -p:GameDir="<游戏根目录>" 指定含 5omeday.exe 的目录；
+      会从该目录引用 BepInEx 5 核心与游戏托管程序集（只引用，不复制）。
+      例：dotnet build -c Release -p:GameDir="<你的游戏根目录>"
+    - 输出：bin\Release\5omeday-a11y.dll（不会写入游戏目录；复制安装见 README）。
+  -->
+
+  <PropertyGroup>
+    <AssemblyName>5omeday-a11y</AssemblyName>
+    <RootNamespace>FiveomdayA11y</RootNamespace>
+    <Version>0.1.0.0</Version>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>CS0169;CS0414;CS0649</NoWarn>
+
+    <!-- 可复现构建三行 -->
+    <Deterministic>true</Deterministic>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <EnableSourceLink>false</EnableSourceLink>
+
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <DataDir>5omeday_Data</DataDir>
+  </PropertyGroup>
+
+  <Target Name="CheckGameDir" BeforeTargets="BeforeBuild">
+    <Error Condition="'$(GameDir)' == ''"
+           Text="缺少 GameDir。请传入 -p:GameDir=&quot;含 5omeday.exe 的游戏根目录&quot;。" />
+  </Target>
+
+  <ItemGroup>
+    <!-- BepInEx 5 核心（游戏目录里已有；不打进插件） -->
+    <Reference Include="BepInEx">
+      <HintPath>$(GameDir)\BepInEx\core\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(GameDir)\BepInEx\core\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 游戏托管程序集：$(GameDir)\5omeday_Data\Managed\*.dll（Private=false，不随插件分发） -->
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameDir)\$(DataDir)\Managed\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameDir)\$(DataDir)\Managed\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameDir)\$(DataDir)\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>$(GameDir)\$(DataDir)\Managed\UnityEngine.UIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(GameDir)\$(DataDir)\Managed\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(GameDir)\$(DataDir)\Managed\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(GameDir)\$(DataDir)\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(GameDir)\$(DataDir)\Managed\Unity.TextMeshPro.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(GameDir)\$(DataDir)\Managed\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AnimationModule">
+      <HintPath>$(GameDir)\$(DataDir)\Managed\UnityEngine.AnimationModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>$(GameDir)\$(DataDir)\Managed\UnityEngine.AudioModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.JSONSerializeModule">
+      <HintPath>$(GameDir)\$(DataDir)\Managed\UnityEngine.JSONSerializeModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>$(GameDir)\$(DataDir)\Managed\UnityEngine.ImageConversionModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ScreenCaptureModule">
+      <HintPath>$(GameDir)\$(DataDir)\Managed\UnityEngine.ScreenCaptureModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!--
+    运行时外部依赖（不参与编译引用，由发布包或用户手动放置）：
+      nvdaControllerClient.dll（x64）→ 游戏根目录（与 5omeday.exe 同目录）
+      Tolk.dll 及其依赖（可选，不随包）→ BepInEx\plugins\
+      ZDSR API（争渡）→ 运行时从本机争渡安装目录加载，不随包
+  -->
+
+</Project>

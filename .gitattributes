@@ -1,0 +1,20 @@
+# 行尾统一：源码与文档走 LF，Windows 脚本走 CRLF
+* text=auto
+*.cs  text eol=lf
+*.csproj text eol=lf
+*.md  text eol=lf
+*.json text eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# 二进制/归档类一律按二进制处理（正常情况下也不会入库）
+*.dll binary
+*.exe binary
+*.zip binary
+*.7z binary
+*.png binary
+*.ogg binary
+
+# 第三方许可原文保持原样，关闭一切行尾/编码转换
+licenses/** -text

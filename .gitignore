@@ -1,0 +1,122 @@
+# ============================================================================
+#  本仓库**只**放补丁自己的源码、文档与许可文本。
+#  游戏资源、游戏程序集、反编译产物、剧情文本、截图、存档与私有工具一律禁止入库。
+#  下面的规则是**兜底**：就算误敲了 `git add .`，也不会把东西提交上去。
+# ============================================================================
+
+# ---- 游戏本体与资源（本仓库从不包含）----
+5omeday_Data/
+5omeday.exe
+steam_appid.txt
+savedata/
+*.exe
+*.dll
+*.so
+*.dylib
+*.pak
+*.bundle
+*.assets
+*.resS
+*.resource
+*.unity3d
+*.xp3
+*.sig
+*.cf
+
+# ---- 剧情 / 脚本 / 反编译产物 ----
+*.cs.decompiled
+*.il
+*.dump
+decompiled/
+dump/
+scripts_out/
+
+# ---- 音频、图片与字体资源 ----
+*.ogg
+*.wav
+*.mp3
+*.flac
+*.wmv
+*.mp4
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.webp
+*.pimg
+*.mtn
+*.sli
+*.tft
+*.otf
+*.ttf
+shots/
+screenshots/
+
+# ---- 运行日志、探针与诊断转储（可能夹带剧情原文或本地路径）----
+*.log
+*_diag.txt
+*_res.txt
+*_report.txt
+*_conversation.txt
+keys_*.txt
+LogOutput*.log
+a11y_*.txt
+sba11y_cmd.txt
+probe-out/
+probe_results/
+
+# ---- 构建产物 ----
+bin/
+obj/
+*.pdb
+*.nupkg
+*.snupkg
+build/
+dist/
+release/
+out/
+
+# ---- 发布归档（只通过 GitHub Releases 分发）----
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.tar.gz
+release_stage/
+
+# ---- 安装运行时（只随 Release zip 分发）----
+BepInEx/
+winhttp.dll
+doorstop_config.ini
+.doorstop_version
+nvdaControllerClient.dll
+
+# ---- 编辑器 / 系统 / 缓存杂物 ----
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.swp
+*.tmp
+*~
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+.DS_Store
+
+# ---- 内部工作目录（不要提交）----
+tmp/
+private/
+work/
+gh-repo/
+
+# ============================================================================
+#  例外：licenses/ 是第三方许可原文（全部为纯文本），必须随仓库。
+#  本仓库没有需要放行的游戏/二进制文件。
+# ============================================================================
+!licenses/
+!licenses/**
